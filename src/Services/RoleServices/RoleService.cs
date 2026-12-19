@@ -120,7 +120,9 @@ public class RoleService(
         // 4. Create role
         var role = new ApplicationRole(roleRequest.RoleName)
         {
-            Description = roleRequest.Description
+            Description = string.IsNullOrWhiteSpace(roleRequest.Description)
+                                ? "No description"
+                                : roleRequest.Description
         };
 
 
@@ -173,13 +175,13 @@ public class RoleService(
         }
 
         // Delete role
-        //var result = await roleManager.DeleteAsync(role);
+        var result = await roleManager.DeleteAsync(role);
 
-        //if (!result.Succeeded)
-        //{
-        //    var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-        //    return (false, $"Failed to delete role: {errors}");
-        //}
+        if (!result.Succeeded)
+        {
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            return (false, $"Failed to delete role: {errors}");
+        }
 
         return (true, "Role deleted successfully.");
     }
@@ -238,8 +240,11 @@ public class RoleService(
         // -----------------------------------------
 
         existRole.Name = role.RoleName;
-        existRole.Description = role.Description;
+        existRole.Description = string.IsNullOrWhiteSpace(role.Description)
+                                ? "No description"
+                                : role.Description;
         // existRole.NormalizedName = role.RoleName.ToUpperInvariant(); // Removed: UpdateAsync handles this automatically
+
 
         var updateResult = await roleManager.UpdateAsync(existRole);
 
