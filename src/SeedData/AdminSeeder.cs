@@ -38,7 +38,8 @@ public static class DbInitializer
                 "Dashboard::Read", "User::Read",
                 "Customer::Read", "Customer::Update", "Customer::Delete", "Customer::Export",
                 "Order::Read", "Order::Update", "Order::Export", "Order::Print",
-                "Product::Read", "Product::Create", "Product::Update", "Product::Delete", "Product::Export"
+                "Product::Read", "Product::Create", "Product::Update", "Product::Delete", "Product::Export",
+                "Category::Read","Category::Create","Category::Update","Category::Delete"
             }},
             { "Support", new List<string> {
                 "Dashboard::Read", "Customer::Read", "Customer::Update",

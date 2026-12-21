@@ -2,7 +2,8 @@ using System.Linq.Expressions;
 
 namespace src.Repositories;
 
-public interface IRepository<T> where T : class
+public interface 
+    IRepository<T> where T : class
 {
     Task<T?> GetByIdAsync(Guid id);
     Task<List<T>> GetAllAsync();

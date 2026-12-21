@@ -1,6 +1,7 @@
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using src.DBConnection;
 using src.DTO.RoleDto;
 using src.DTO.UserDto;
@@ -8,6 +9,7 @@ using src.Enums;
 using src.Extensions.Pagenations;
 using src.Models;
 using src.Repositories.UserRepositories;
+using src.SeedData;
 
 namespace src.Services.UserServices;
 
@@ -17,7 +19,8 @@ public class UserService(
     RoleManager<ApplicationRole> roleManager,
     ApplicationDbContext context,
     SignInManager<ApplicationUser> signInManager,
-    IWebHostEnvironment environment)
+    IWebHostEnvironment environment,
+    IOptions<DefaultUserConfig> defaultUserOptions)
     : IUserService
 {
     private readonly IUserRepository _userRepository = userRepository;
@@ -26,6 +29,9 @@ public class UserService(
     private readonly ApplicationDbContext _context = context;
     private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
     private readonly IWebHostEnvironment _environment = environment;
+    private readonly DefaultUserConfig _defaultUser = defaultUserOptions.Value;
+
+    
 
 
     // ============================================================
@@ -239,7 +245,7 @@ public class UserService(
         var createResult =
             await userManager.CreateAsync(
                 newUser,
-                "SuperSecret@123!");
+                _defaultUser.Password);
 
         if (!createResult.Succeeded)
             return (false, "Create failed");
@@ -267,8 +273,8 @@ public class UserService(
         var user =
             await userManager.FindByIdAsync(id);
 
-        if(user!.FullName == "admin@localhost.com")
-            return (false, "Can't delete admin");
+        if(user!.Email == _defaultUser.Email)
+            return (false, "Can't delete default admin");
 
         if (user == null)
             return (false, "User Not Found");

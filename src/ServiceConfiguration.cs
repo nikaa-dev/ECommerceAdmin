@@ -27,6 +27,7 @@ using src.Repositories.UserTokenRepositories;
 using src.Security;
 using src.SeedData;
 using src.Services.AuthServices;
+using src.Services.CategoriesService;
 using src.Services.CustomerServices;
 using src.Services.DashboardServices;
 using src.Services.JwtServices;
@@ -86,6 +87,7 @@ public static class ServiceConfiguration
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IUserLoginHistoryService, UserLoginHistoryService>();
         services.AddScoped<IProductCategoryService, ProductCategoryService>();
         services.AddScoped<ICustomerService,CustomerService>();

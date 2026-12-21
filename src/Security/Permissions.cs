@@ -9,6 +9,13 @@ public static class Permissions
         public const string Delete = "Customer::Delete";
         public const string Export = "Customer::Export";
     }
+    public static class Category
+    {
+        public const string Read = "Category::Read";
+        public const string Update = "Category::Update";
+        public const string Delete = "Category::Delete";
+        public const string Create = "Category::Create";
+    }
 
     public static class User
     {
